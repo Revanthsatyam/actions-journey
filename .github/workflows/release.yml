@@ -1,0 +1,16 @@
+name: faninout
+on: push
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This job check the lint"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This job runs the unit tests"
+  package:
+    runs-on: ubuntu-latest
+    needs: [lint, unit-tests]
+    steps:
+      - run: echo "This stage packages the executable file"

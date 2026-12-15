@@ -1,0 +1,8 @@
+name: repovars
+on: push
+jobs:
+  readrepovars:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show the target region
+        run: echo "Deploying to ${{ vars.DEPLOY_REGION }}"
